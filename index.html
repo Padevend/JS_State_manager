@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Engine</title>
+        <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    </head>
+
+    <body class="">
+        <div id="app" class="flex min-w-screen min-h-screen bg-gray-50">
+            <div class="w-100 shadow-xl bg-white"></div>
+            <div class="flex flex-col items-stretch w-full">
+                <div class="w-full p-4 flex items-center justify-center space-x-3">
+                    <input type="text" placeholder="type search" class="bg-white shadow-sm p-3 px-6 rounded-full w-150 outline-none" id="search-input">
+                    <button class="p-2 text-white bg-gray-700 h-full rounded-full outline-none px-4 flex items-center justify-center" id="search-btn">
+                        <ion-icon name="search-outline"></ion-icon>
+                    </button>
+                </div>
+                <div class="bg-white flex-grow m-2 shadow-sm rounded-lg p-2 ">
+                    <div class="w-full h-full overflow-auto flex flex-col space-y-5" id="playlist">
+
+                        <div class="flex w-full justify-between items-center px-3">
+                            <div class="flex items-center space-x-3">
+                                <div class="size-12 bg-[url('{{ @playlist === null ? ' ' : @playlist.items[0].snippet.thumbnails.high.url }}')] bg-cover bg-center"></div>
+                                <div class="flex flex-col ">
+                                    <span class="text-gray-800 font-medium">{{ @playlist === null ? ' ' : @playlist.items[0].snippet.title }}</span>
+                                    <span class="text-gray-400 text-sm tracking-wide">{{ @playlist === null ? ' ' : @playlist.items[0].snippet.channelTitle }}</span>
+                                </div>
+                            </div>
+                            <button class="download_btn bg-transparent me-4" video-id="{{ @playlist === null ? 'NONE' : @playlist.items[0].id.videoId }}">
+                                <ion-icon name="cloud-download-outline" class="size-5 text-gray-500"></ion-icon>
+                            </button>
+                        </div>
+
+                        <div class="flex w-full justify-between items-center px-3">
+                            <div class="flex items-center space-x-3">
+                                <div class="size-12 bg-[url('{{ @playlist === null ? ' ' : @playlist.items[1].snippet.thumbnails.high.url }}')] bg-cover bg-center"></div>
+                                <div class="flex flex-col">
+                                    <span class="text-gray-800 font-medium">{{ @playlist === null ? ' ' : @playlist.items[1].snippet.title }}</span>
+                                    <span class="text-gray-400 text-sm tracking-wide">{{ @playlist === null ? ' ' : @playlist.items[1].snippet.channelTitle }}</span>
+                                </div>
+                            </div>
+                            <button class="download_btn bg-transparent me-4" video-id="{{ @playlist === null ? 'NONE' : @playlist.items[1].id.videoId }}">
+                                <ion-icon name="cloud-download-outline" class="size-5 text-gray-500"></ion-icon>
+                            </button>
+                        </div>
+
+                        <div class="flex w-full justify-between items-center px-3">
+                            <div class="flex items-center space-x-3">
+                                <div class="size-12 bg-[url('{{ @playlist === null ? ' ' : @playlist.items[2].snippet.thumbnails.high.url }}')] bg-cover bg-center"></div>
+                                <div class="flex flex-col ">
+                                    <span class="text-gray-800 font-medium">{{ @playlist === null ? ' ' : @playlist.items[2].snippet.title }}</span>
+                                    <span class="text-gray-400 text-sm tracking-wide">{{ @playlist === null ? ' ' : @playlist.items[2].snippet.channelTitle }}</span>
+                                </div>
+                            </div>
+                            <button class="download_btn bg-transparent me-4" video-id="{{ @playlist === null ? 'NONE' : @playlist.items[2].id.videoId }}">
+                                <ion-icon name="cloud-download-outline" class="size-5 text-gray-500"></ion-icon>
+                            </button>
+                        </div>
+
+                        <div class="flex w-full justify-between items-center px-3">
+                            <div class="flex items-center space-x-3">
+                                <div class="size-12 bg-[url('{{ @playlist === null ? ' ' : @playlist.items[3].snippet.thumbnails.high.url }}')] bg-cover bg-center"></div>
+                                <div class="flex flex-col">
+                                    <span class="text-gray-800 font-medium">{{ @playlist === null ? ' ' : @playlist.items[3].snippet.title }}</span>
+                                    <span class="text-gray-400 text-sm tracking-wide">{{ @playlist === null ? ' ' : @playlist.items[3].snippet.channelTitle }}</span>
+                                </div>
+                            </div>
+                            <button class="download_btn bg-transparent me-4" video-id="{{ @playlist === null ? 'NONE' : @playlist.items[3].id.videoId }}">
+                                <ion-icon name="cloud-download-outline" class="size-5 text-gray-500"></ion-icon>
+                            </button>
+                        </div>
+
+                        <div class="flex w-full justify-between items-center px-3">
+                            <div class="flex items-center space-x-3">
+                                <div class="size-12 bg-[url('{{ @playlist === null ? ' ' : @playlist.items[4].snippet.thumbnails.high.url }}')] bg-cover bg-center"></div>
+                                <div class="flex flex-col ">
+                                    <span class="text-gray-800 font-medium">{{ @playlist === null ? ' ' : @playlist.items[4].snippet.title }}</span>
+                                    <span class="text-gray-400 text-sm tracking-wide">{{ @playlist === null ? ' ' : @playlist.items[4].snippet.channelTitle }}</span>
+                                </div>
+                            </div>
+                            <button class="download_btn bg-transparent me-4" video-id="{{ @playlist === null ? 'NONE' : @playlist.items[4].id.videoId }}">
+                                <ion-icon name="cloud-download-outline" class="size-5 text-gray-500"></ion-icon>
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
+               <div class="p-4 bg-white m-2 shadow-sm rounded-lg mt-0">
+               </div>
+            </div>
+        </div>
+
+        <script type="module" src="./script/App.js"></script>
+
+        <!-- ionicons -->
+        <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+        <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    </body>
+
+</html>
